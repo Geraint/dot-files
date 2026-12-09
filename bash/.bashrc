@@ -15,9 +15,15 @@ if  [ "$(id -u)" != "0" ]; then
     # run vim, but with my .vimrc and plugins
     alias suvim='sudo HOME=~ vim -N config/config.ini'
 else
-    source "/root/.bashrc"
-    # red (root) prompt
-    PS1='\[\e[1;31m\][\u@\h \W]\$\[\e[0m\] '
+    # if hostname starts with tst
+    if [[ $(hostname) == tst* ]]; then
+        # orange (root) prompt
+        PS1='\[\e[38;5;202m\][\u@\h \W]\$\[\e[0m\] '
+    else
+        source "/root/.bashrc"
+        # red (root) prompt
+        PS1='\[\e[1;31m\][\u@\h \W]\$\[\e[0m\] '
+    fi
 fi
 
 # Common (normal *and* root) aliases
